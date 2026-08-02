@@ -37,12 +37,18 @@ FDE-Files/
 │   ├── PDF版/           9 份 .pdf（共 79 页）
 │   └── _源文件-markdown/ 9 份 .md（维护用源文件）
 │
-└── tools/                                  文档构建工具链
-    ├── mdparse.py       Markdown 块级解析器（两个渲染器共用）
-    ├── md2docx.py       → Word
-    ├── md2pdf.py        → PDF（中文字体渲染）
-    └── build_docs.py    一键批量导出
+└── tools/                                  排版机器：把 .md 变成 Word 和 PDF
+    ├── README.md        【不懂代码也请看这份】说明这个文件夹是干嘛的
+    ├── build_docs.py    总开关：一条命令重新生成全部 Word 和 PDF
+    ├── mdparse.py       解析 .md（Word 和 PDF 共用，保证两版内容一致）
+    ├── md2docx.py       生成 Word
+    └── md2pdf.py        生成 PDF（含中文字体处理）
 ```
+
+> **关于 `tools/`**：你不需要懂代码。它的作用是——
+> 你只改 `_源文件-markdown/` 里的纯文本，跑一条命令，
+> 9 份 Word + 9 份 PDF 全部自动重新生成，不用手工同步两种格式。
+> 详见 [`tools/README.md`](tools/README.md)。
 
 ---
 
@@ -112,6 +118,12 @@ python3 tools/build_docs.py
 ```
 
 会重新导出全部 9 份 Word 和 9 份 PDF。
+
+**注意**：不要直接改 `Word版/` 或 `PDF版/` 里的文件——
+下次运行上面这条命令时会被覆盖。把 .md 当原稿，Word 和 PDF 都只是它的产物。
+
+不了解这套工具的，先看 [`tools/README.md`](tools/README.md)，
+那份文档是写给不写代码的人的。
 
 ### 关于中文字体（重要）
 
